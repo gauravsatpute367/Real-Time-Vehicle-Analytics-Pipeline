@@ -1,0 +1,10 @@
+rtsp: yes
+rtspAddress: :8554
+hls: yes
+hlsAddress: :8888
+webrtc: yes
+webrtcAddress: :8889
+
+paths:
+  traffic:
+    source: publisher

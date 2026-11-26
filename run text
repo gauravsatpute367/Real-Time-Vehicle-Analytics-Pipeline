@@ -1,0 +1,45 @@
+cd "C:\Users\gaura\Downloads\New folder"
+.\scripts\setup-api.ps1
+Remove-Item Env:PGHOST -ErrorAction SilentlyContinue
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+
+cd "C:\Users\gaura\Downloads\New folder"
+.\scripts\setup-api.ps1
+Remove-Item Env:PGHOST -ErrorAction SilentlyContinue
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+
+cd "C:\Users\gaura\Downloads\New folder"
+.\scripts\setup-api.ps1
+Remove-Item Env:PGHOST -ErrorAction SilentlyContinue
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+
+cd "C:\Users\gaura\Downloads\New folder"
+.\scripts\setup-api.ps1
+Remove-Item Env:PGHOST -ErrorAction SilentlyContinue
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+
+
+...................................................................................
+
+
+cd "C:\Users\gaura\Downloads\New folder\frontend"
+npm run dev -- --host 127.0.0.1 --port 5173
+
+
+
+cd "C:\Users\gaura\Downloads\New folder\frontend"
+npm run dev -- --host 127.0.0.1 --port 5173
+
+
+
+cd "C:\Users\gaura\Downloads\New folder\frontend"
+npm run dev -- --host 127.0.0.1 --port 5173
+
+
+..........................................................................................
+
+docker compose up -d mediamtx postgres api
+
+docker compose up -d mediamtx postgres api
+
+docker compose up -d mediamtx postgres api

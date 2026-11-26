@@ -1,0 +1,10 @@
+.env
+__pycache__/
+.venv*/
+node_modules/
+dist/
+*.engine
+*.pt
+*.so
+*.mp4
+*.log

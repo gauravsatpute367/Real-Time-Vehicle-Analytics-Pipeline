@@ -1,0 +1,78 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    ports:
+      - "8554:8554"
+      - "8888:8888"
+      - "8889:8889"
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-vehicle_analytics}
+      POSTGRES_USER: ${POSTGRES_USER:-vehicle}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vehicle}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-vehicle} -d $${POSTGRES_DB:-vehicle_analytics}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: ${POSTGRES_DB:-vehicle_analytics}
+      PGUSER: ${POSTGRES_USER:-vehicle}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-vehicle}
+      PLATE_COUNTRY: ${PLATE_COUNTRY:-IN}
+      CAMERA_SOURCE: ${CAMERA_SOURCE:-rtsp://mediamtx:8554/traffic}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  deepstream:
+    image: ${DEEPSTREAM_IMAGE:-nvcr.io/nvidia/deepstream:7.1-triton-multiarch}
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+      INPUT_RTSP_URL: ${INPUT_RTSP_URL:-rtsp://mediamtx:8554/traffic}
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: ${POSTGRES_DB:-vehicle_analytics}
+      PGUSER: ${POSTGRES_USER:-vehicle}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-vehicle}
+      SOURCE_ID: ${SOURCE_ID:-traffic}
+      LINE_X1: ${LINE_X1:-0.1}
+      LINE_Y1: ${LINE_Y1:-0.6}
+      LINE_X2: ${LINE_X2:-0.9}
+      LINE_Y2: ${LINE_Y2:-0.6}
+    volumes:
+      - ./deepstream:/opt/vehicle-analytics/deepstream:ro
+      - ./models:/opt/vehicle-analytics/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python3", "/opt/vehicle-analytics/deepstream/app.py"]
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+    profiles: ["ui"]
+
+volumes:
+  postgres-data:

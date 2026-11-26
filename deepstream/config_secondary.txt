@@ -1,0 +1,16 @@
+[property]
+gpu-id=0
+net-scale-factor=0.0039215697906911373
+# Replace this placeholder before running DeepStream.
+# model-engine-file=/opt/vehicle-analytics/models/vehicle-color.engine
+# labelfile-path=/opt/vehicle-analytics/models/labels_color.txt
+batch-size=16
+network-mode=0
+interval=0
+gie-unique-id=2
+operate-on-gie-id=1
+operate-on-class-ids=0
+process-mode=2
+input-object-min-width=32
+input-object-min-height=32
+maintain-aspect-ratio=1
